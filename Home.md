@@ -27,15 +27,16 @@ Initial reception and dissemination of the GPS data is handled by the MPU inside
 This magic is achieved with the following commands:
 
 `gpsd -b -G -n /dev/ttyUSB0`
+
 `gpspipe -r -s /dev/ttyS0` 
 
-The first command launches the gpsd daemon and makes it read from /dev/ttyUSB0, which receives data from the GPS receivers. Gpspipe reads the data from gpsd, through localhost port 2947, and pipes it to serial device /dev/ttyS0, which connects to the MCU. If run on a networked LinkIt Smart 7688 Duo, there's no need for another gpsd daemon instance, but the gpspipe command is somewhat different:
+The first command launches the gpsd daemon and makes it read from _/dev/ttyUSB0_, which receives data from the GPS receivers. Gpspipe reads the data from gpsd, through localhost port 2947, and pipes it to serial device _/dev/ttyS0_, which connects to the MCU. If run on a networked LinkIt Smart 7688 Duo, there's no need for another gpsd daemon instance, but the gpspipe command is somewhat different:
 
 `gpspipe -r -s /dev/ttyS0 master.local`
 
-Here master.local denotes the zeroconf hostname of the master WiFi clock.
+Here _master.local_ denotes the zeroconf hostname of the master WiFi clock.
 
-It was a bit of a speed bump that the gpsd binaries are no longer maintained for _Chaos Calmer_, the OpenWrt release in the LinkIt Smart 7688 firmware. Gpsd being open source, source code availability isn't the problem, but building gpsd for the LinkIt Smart 7688 isn't trivial. Bespoke OpenWrt make and configuration files are needed. Fortunately, these are on openwrt.org, although some googling is in order to locate them. Another hurdle was setting up the OpenWrt SDK. The downloadable Linux archive on MediaTek Labs wouldn't work, but the one on openwrt.org fortunately did. Configuring gpsd startup options on OpenWrt is troublesome, too, on account of the sparse documentation. Careful study of the relevant files showed that setting the option _listen_globally_ finally stopped gpsd from rejecting external connection attempts, a definite no-no for WiFi Clock. The gpsd binaries that are missing from openwrt.org are included in this repository.
+It was a bit of a speed bump that the gpsd binaries are no longer maintained for _Chaos Calmer_, the OpenWrt release in the LinkIt Smart 7688 firmware. Gpsd being open source, source code availability isn't the problem, but building gpsd for the LinkIt Smart 7688 isn't trivial. Bespoke OpenWrt make and configuration files are needed. Fortunately, these are on [openwrt.org](http://openwrt.org), although extensive googling was in order to locate them. Another hurdle was setting up the OpenWrt SDK. The downloadable Linux archive on MediaTek Labs wouldn't work, but the one on openwrt.org fortunately did. Configuring gpsd startup options on OpenWrt is troublesome, too, on account of the sparse documentation. Careful study of the relevant files showed that setting the option _listen_globally_ finally stopped gpsd from rejecting external connection attempts, a definite no-no for WiFi Clock. The gpsd binaries that are missing from [openwrt.org](http://openwrt.org) are included in this repository.
 
 ### Over to Arduino
 
