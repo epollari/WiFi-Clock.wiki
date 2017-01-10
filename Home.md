@@ -30,7 +30,7 @@ This magic is achieved with the following commands:
 
 `gpspipe -r -s /dev/ttyS0` 
 
-The first command launches the gpsd daemon and makes it read from _/dev/ttyUSB0_, which receives data from the GPS receivers. Gpspipe reads the data from gpsd, through localhost port 2947, and pipes it to serial device _/dev/ttyS0_, which connects to the MCU. If run on a networked LinkIt Smart 7688 Duo, there's no need for another gpsd daemon instance, but the gpspipe command is somewhat different:
+The first command launches the gpsd daemon and makes it read from _/dev/ttyUSB0_, which receives data from the GPS receiver. Gpspipe reads the data from gpsd, through localhost port 2947, and pipes it to serial device _/dev/ttyS0_, which connects to the MCU. If run on a networked LinkIt Smart 7688 Duo, there's no need for another gpsd daemon instance, but the gpspipe command is somewhat different:
 
 `gpspipe -r -s /dev/ttyS0 master.local`
 
