@@ -6,7 +6,7 @@ Many public venues -- train stations, airports, hospitals and schools, to name j
 
 ## Technical description
 
-# The hardware
+### The hardware
 
 The WiFi Clock has the _LinkIt Smart 7688 Duo_ development board at its core. The LinkIt Smart 7688 Duo combines the _MT7688AN_ SoC (MPU) with an auxiliary microcontroller, the _ATmega32U4_ (MCU). The MPU supports the _OpenWrt_ Linux distribution, while the MCU runs sketches developed with the popular _Arduino_ IDE. The MPU and MCU communicate with one another over a UART connection.
 
@@ -16,7 +16,7 @@ The newly-soldered wires are connected to two ATmega32U4 I/O pins. A resistor, c
 
 For an accurate time source, the choice fell on GPS. GPS satellites, thanks to their onboard atomic clocks, broadcast a superbly accurate representation of _universal time_ (UTC) along with the navigational signals that allow GPS receivers to compute their location, speed and heading. Due to economies of scale, GPS receivers have seen a dramatic drop in price, with suitable units costing no more than $10 or so. The type, often referred to as a _GPS mouse_, sends so-called _NMEA-183_ sentences to a USB port. The UTC time (and date) is easily parsed from the NMEA sentences.
 
-# No ordinary clock
+### No ordinary clock
 
 It's important to note that the internet is chock-a-block with DIY GPS clock projects, many of which are based on the Arduino. It's equally important to stress that the WiFi Clock is nonetheless in a league of its own: it constitutes a precise timing _network_ rather than a precise stand-alone clock. Still, so as not to reinvent the wheel, the WiFi Clock puts readily available and time-tested (no pun intended) Arduino libraries to good use. These libraries parse GPS data and perform time zone corrections, including jumping back and forth every year on account of daylight saving. Daylight saving is a chore to implement because of dissimilar rules worldwide.
 
@@ -37,7 +37,7 @@ Here master.local denotes the zeroconf hostname of the master WiFi clock.
 
 It was a bit of a speed bump that the gpsd binaries are no longer maintained for _Chaos Calmer_, the OpenWrt release in the LinkIt Smart 7688 firmware. Gpsd being open source, source code availability isn't the problem, but building gpsd for the LinkIt Smart 7688 isn't trivial. Bespoke OpenWrt make and configuration files are needed. Fortunately, these are on openwrt.org, although some googling is in order to locate them. Another hurdle was setting up the OpenWrt SDK. The downloadable Linux archive on MediaTek Labs wouldn't work, but the one on openwrt.org fortunately did. Configuring gpsd startup options on OpenWrt is troublesome, too, on account of the sparse documentation. Careful study of the relevant files showed that setting the option _listen_globally_ finally stopped gpsd from rejecting external connection attempts, a definite no-no for WiFi Clock. The gpsd binaries that are missing from openwrt.org are included in this repository.
 
-# Over to Arduino
+### Over to Arduino
 
 In receiving NMEA sentences via gpsd, the MCU keeps a lookout for one particular sentence. It starts with the identifier _$GPRMC_, followed by a string of comma-delimited fields that include the time and date. Actually, the _tinygps_ library presents these on a silver platter. Remember that we’re dealing with UTC time and date, so there’s some calculating to do before we have local time. This chore, too, we can delegate to an Arduino library: _timezone_. What rolls out is local time (we lost interest in the date — that was for the benefit of timezone). But we’re not finished yet. Local time, expressed in digits, is all good and well for digital clocks. We’re dealing with an analog clock here.
 
